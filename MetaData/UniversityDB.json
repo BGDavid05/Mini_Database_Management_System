@@ -1,0 +1,317 @@
+{
+    "tables": {
+        "Universities": {
+            "table_name": "Universities",
+            "columns": [
+                {
+                    "name": "UniversityID",
+                    "type": "INT"
+                },
+                {
+                    "name": "UniversityName",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "City",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Country",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "EstablishedYear",
+                    "type": "INT"
+                },
+                {
+                    "name": "Ranking",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "UniversityID"
+                ],
+                "unique_key": [
+                    "UniversityName"
+                ],
+                "foreign_keys": []
+            },
+            "indexes": [
+                {
+                    "name": "idx_university_city",
+                    "columns": [
+                        "City"
+                    ]
+                },
+                {
+                    "name": "idx_university_country",
+                    "columns": [
+                        "Country"
+                    ]
+                },
+                {
+                    "name": "idx_university_ranking",
+                    "columns": [
+                        "Ranking"
+                    ]
+                }
+            ]
+        },
+        "Students": {
+            "table_name": "Students",
+            "columns": [
+                {
+                    "name": "StudentID",
+                    "type": "INT"
+                },
+                {
+                    "name": "UniversityID",
+                    "type": "INT"
+                },
+                {
+                    "name": "FirstName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "LastName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Email",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "BirthDate",
+                    "type": "DATE"
+                },
+                {
+                    "name": "GPA",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "Major",
+                    "type": "VARCHAR(50)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "StudentID"
+                ],
+                "unique_key": [
+                    "Email"
+                ],
+                "foreign_keys": [
+                    {
+                        "column": "UniversityID",
+                        "references": {
+                            "table": "Universities",
+                            "column": "UniversityID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_student_university",
+                    "columns": [
+                        "UniversityID"
+                    ]
+                },
+                {
+                    "name": "idx_student_email",
+                    "columns": [
+                        "Email"
+                    ]
+                },
+                {
+                    "name": "idx_student_gpa",
+                    "columns": [
+                        "GPA"
+                    ]
+                },
+                {
+                    "name": "idx_student_major",
+                    "columns": [
+                        "Major"
+                    ]
+                },
+                {
+                    "name": "idx_student_name",
+                    "columns": [
+                        "LastName",
+                        "FirstName"
+                    ]
+                }
+            ]
+        },
+        "Courses": {
+            "table_name": "Courses",
+            "columns": [
+                {
+                    "name": "CourseID",
+                    "type": "INT"
+                },
+                {
+                    "name": "UniversityID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CourseName",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "CourseCode",
+                    "type": "VARCHAR(20)"
+                },
+                {
+                    "name": "Credits",
+                    "type": "INT"
+                },
+                {
+                    "name": "Department",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Difficulty",
+                    "type": "VARCHAR(20)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CourseID"
+                ],
+                "unique_key": [
+                    "CourseCode"
+                ],
+                "foreign_keys": [
+                    {
+                        "column": "UniversityID",
+                        "references": {
+                            "table": "Universities",
+                            "column": "UniversityID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_course_university",
+                    "columns": [
+                        "UniversityID"
+                    ]
+                },
+                {
+                    "name": "idx_course_department",
+                    "columns": [
+                        "Department"
+                    ]
+                },
+                {
+                    "name": "idx_course_credits",
+                    "columns": [
+                        "Credits"
+                    ]
+                },
+                {
+                    "name": "idx_course_difficulty",
+                    "columns": [
+                        "Difficulty"
+                    ]
+                }
+            ]
+        },
+        "Enrollments": {
+            "table_name": "Enrollments",
+            "columns": [
+                {
+                    "name": "EnrollmentID",
+                    "type": "INT"
+                },
+                {
+                    "name": "StudentID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CourseID",
+                    "type": "INT"
+                },
+                {
+                    "name": "EnrollmentDate",
+                    "type": "DATE"
+                },
+                {
+                    "name": "Grade",
+                    "type": "VARCHAR(5)"
+                },
+                {
+                    "name": "Semester",
+                    "type": "VARCHAR(20)"
+                },
+                {
+                    "name": "Year",
+                    "type": "INT"
+                },
+                {
+                    "name": "Status",
+                    "type": "VARCHAR(20)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "EnrollmentID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "StudentID",
+                        "references": {
+                            "table": "Students",
+                            "column": "StudentID"
+                        }
+                    },
+                    {
+                        "column": "CourseID",
+                        "references": {
+                            "table": "Courses",
+                            "column": "CourseID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_enrollment_student",
+                    "columns": [
+                        "StudentID"
+                    ]
+                },
+                {
+                    "name": "idx_enrollment_course",
+                    "columns": [
+                        "CourseID"
+                    ]
+                },
+                {
+                    "name": "idx_enrollment_semester",
+                    "columns": [
+                        "Semester",
+                        "Year"
+                    ]
+                },
+                {
+                    "name": "idx_enrollment_grade",
+                    "columns": [
+                        "Grade"
+                    ]
+                },
+                {
+                    "name": "idx_enrollment_status",
+                    "columns": [
+                        "Status"
+                    ]
+                }
+            ]
+        }
+    }
+}

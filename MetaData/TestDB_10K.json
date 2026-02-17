@@ -1,0 +1,85 @@
+{
+    "tables": {
+        "Groups": {
+            "table_name": "Groups",
+            "columns": [
+                {
+                    "name": "GroupID",
+                    "type": "INT"
+                },
+                {
+                    "name": "Specialization",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Language",
+                    "type": "VARCHAR(20)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "GroupID"
+                ],
+                "unique_key": [],
+                "foreign_keys": []
+            },
+            "indexes": []
+        },
+        "Students": {
+            "table_name": "Students",
+            "columns": [
+                {
+                    "name": "StudID",
+                    "type": "INT"
+                },
+                {
+                    "name": "GroupID",
+                    "type": "INT"
+                },
+                {
+                    "name": "Name",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Phone",
+                    "type": "VARCHAR(15)"
+                },
+                {
+                    "name": "Email",
+                    "type": "VARCHAR(50)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "StudID"
+                ],
+                "unique_key": [
+                    "Email"
+                ],
+                "foreign_keys": [
+                    {
+                        "column": "GroupID",
+                        "references": {
+                            "table": "Groups",
+                            "column": "GroupID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "email_unique",
+                    "columns": [
+                        "Email"
+                    ]
+                },
+                {
+                    "name": "group_index",
+                    "columns": [
+                        "GroupID"
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,106 @@
+{
+    "tables": {
+        "owners": {
+            "table_name": "owners",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "name",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "phone",
+                    "type": "VARCHAR(20)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "unique_key": [
+                    "phone"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "dogs": {
+            "table_name": "dogs",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "name",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "breed",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "birth_date",
+                    "type": "DATE"
+                },
+                {
+                    "name": "owner_id",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "owner_id",
+                        "references": {
+                            "table": "owners",
+                            "column": "id"
+                        }
+                    }
+                ]
+            }
+        },
+        "vaccinations": {
+            "table_name": "vaccinations",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "dog_id",
+                    "type": "INT"
+                },
+                {
+                    "name": "vaccine",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "date",
+                    "type": "DATE"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "dog_id",
+                        "references": {
+                            "table": "dogs",
+                            "column": "id"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

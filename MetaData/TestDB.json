@@ -1,0 +1,163 @@
+{
+    "tables": {
+        "Categories": {
+            "table_name": "Categories",
+            "columns": [
+                {
+                    "name": "CategoryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CategoryName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Description",
+                    "type": "TEXT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CategoryID"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "Products": {
+            "table_name": "Products",
+            "columns": [
+                {
+                    "name": "ProductID",
+                    "type": "INT"
+                },
+                {
+                    "name": "ProductName",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "CategoryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "UnitPrice",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "InStock",
+                    "type": "BOOL"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "ProductID"
+                ],
+                "foreign_keys": [
+                    {
+                        "column": "CategoryID",
+                        "references": {
+                            "table": "Categories",
+                            "column": "CategoryID"
+                        }
+                    }
+                ]
+            }
+        },
+        "pite": {
+            "table_name": "pite",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "name",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "email",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "age",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "users": {
+            "table_name": "users",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "name",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "email",
+                    "type": "VARCHAR(100)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "unique_key": [
+                    "email"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "orders": {
+            "table_name": "orders",
+            "columns": [
+                {
+                    "name": "order_id",
+                    "type": "INT"
+                },
+                {
+                    "name": "user_id",
+                    "type": "INT"
+                },
+                {
+                    "name": "amount",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "order_date",
+                    "type": "DATE"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "order_id"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "user_id",
+                        "references": {
+                            "table": "users",
+                            "column": "id"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_amount",
+                    "columns": [
+                        "amount"
+                    ]
+                }
+            ]
+        }
+    }
+}

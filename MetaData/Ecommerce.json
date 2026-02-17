@@ -1,0 +1,274 @@
+{
+    "tables": {
+        "categories": {
+            "table_name": "categories",
+            "columns": [
+                {
+                    "name": "CategoryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CategoryName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Description",
+                    "type": "VARCHAR(200)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CategoryID"
+                ],
+                "unique_key": [],
+                "foreign_keys": []
+            }
+        },
+        "products": {
+            "table_name": "products",
+            "columns": [
+                {
+                    "name": "ProductID",
+                    "type": "INT"
+                },
+                {
+                    "name": "ProductName",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "CategoryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "UnitPrice",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "InStock",
+                    "type": "INT"
+                },
+                {
+                    "name": "Description",
+                    "type": "VARCHAR(200)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "ProductID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "CategoryID",
+                        "references": {
+                            "table": "categories",
+                            "column": "CategoryID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_products_category",
+                    "columns": [
+                        "CategoryID"
+                    ]
+                }
+            ]
+        },
+        "customers": {
+            "table_name": "customers",
+            "columns": [
+                {
+                    "name": "CustomerID",
+                    "type": "INT"
+                },
+                {
+                    "name": "FirstName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "LastName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Email",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "Phone",
+                    "type": "VARCHAR(20)"
+                },
+                {
+                    "name": "RegistrationDate",
+                    "type": "DATE"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CustomerID"
+                ],
+                "unique_key": [],
+                "foreign_keys": []
+            }
+        },
+        "shipping_addresses": {
+            "table_name": "shipping_addresses",
+            "columns": [
+                {
+                    "name": "AddressID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CustomerID",
+                    "type": "INT"
+                },
+                {
+                    "name": "AddressLine",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "City",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Country",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "PostalCode",
+                    "type": "VARCHAR(20)"
+                },
+                {
+                    "name": "IsDefault",
+                    "type": "BOOL"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "AddressID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "CustomerID",
+                        "references": {
+                            "table": "customers",
+                            "column": "CustomerID"
+                        }
+                    }
+                ]
+            }
+        },
+        "orders": {
+            "table_name": "orders",
+            "columns": [
+                {
+                    "name": "OrderID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CustomerID",
+                    "type": "INT"
+                },
+                {
+                    "name": "OrderDate",
+                    "type": "DATE"
+                },
+                {
+                    "name": "AddressID",
+                    "type": "INT"
+                },
+                {
+                    "name": "TotalAmount",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "Status",
+                    "type": "VARCHAR(20)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "OrderID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "CustomerID",
+                        "references": {
+                            "table": "customers",
+                            "column": "CustomerID"
+                        }
+                    },
+                    {
+                        "column": "AddressID",
+                        "references": {
+                            "table": "shipping_addresses",
+                            "column": "AddressID"
+                        }
+                    }
+                ]
+            }
+        },
+        "order_items": {
+            "table_name": "order_items",
+            "columns": [
+                {
+                    "name": "OrderItemID",
+                    "type": "INT"
+                },
+                {
+                    "name": "OrderID",
+                    "type": "INT"
+                },
+                {
+                    "name": "ProductID",
+                    "type": "INT"
+                },
+                {
+                    "name": "Quantity",
+                    "type": "INT"
+                },
+                {
+                    "name": "UnitPrice",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "Discount",
+                    "type": "FLOAT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "OrderItemID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "OrderID",
+                        "references": {
+                            "table": "orders",
+                            "column": "OrderID"
+                        }
+                    },
+                    {
+                        "column": "ProductID",
+                        "references": {
+                            "table": "products",
+                            "column": "ProductID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "idx_order_items_order",
+                    "columns": [
+                        "OrderID"
+                    ]
+                }
+            ]
+        }
+    }
+}

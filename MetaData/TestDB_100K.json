@@ -1,0 +1,120 @@
+{
+    "tables": {
+        "Customers": {
+            "table_name": "Customers",
+            "columns": [
+                {
+                    "name": "CustomerID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CompanyName",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "City",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Country",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "Email",
+                    "type": "VARCHAR(100)"
+                },
+                {
+                    "name": "RegistrationDate",
+                    "type": "DATE"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CustomerID"
+                ],
+                "unique_key": [
+                    "Email"
+                ],
+                "foreign_keys": []
+            },
+            "indexes": [
+                {
+                    "name": "email_unique",
+                    "columns": [
+                        "Email"
+                    ]
+                },
+                {
+                    "name": "city_index",
+                    "columns": [
+                        "City"
+                    ]
+                }
+            ]
+        },
+        "Orders": {
+            "table_name": "Orders",
+            "columns": [
+                {
+                    "name": "OrderID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CustomerID",
+                    "type": "INT"
+                },
+                {
+                    "name": "OrderDate",
+                    "type": "DATE"
+                },
+                {
+                    "name": "Amount",
+                    "type": "FLOAT"
+                },
+                {
+                    "name": "Status",
+                    "type": "VARCHAR(20)"
+                },
+                {
+                    "name": "ProductCount",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "OrderID"
+                ],
+                "unique_key": [],
+                "foreign_keys": [
+                    {
+                        "column": "CustomerID",
+                        "references": {
+                            "table": "Customers",
+                            "column": "CustomerID"
+                        }
+                    }
+                ]
+            },
+            "indexes": [
+                {
+                    "name": "customer_orders",
+                    "columns": [
+                        "CustomerID"
+                    ]
+                },
+                {
+                    "name": "status_index",
+                    "columns": [
+                        "Status"
+                    ]
+                },
+                {
+                    "name": "date_index",
+                    "columns": [
+                        "OrderDate"
+                    ]
+                }
+            ]
+        }
+    }
+}

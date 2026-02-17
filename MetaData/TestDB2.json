@@ -1,0 +1,89 @@
+{
+    "tables": {
+        "Regions": {
+            "table_name": "Regions",
+            "columns": [
+                {
+                    "name": "RegionID",
+                    "type": "INT"
+                },
+                {
+                    "name": "RegionName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "CountryCode",
+                    "type": "VARCHAR(3)"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "RegionID"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "Countries": {
+            "table_name": "Countries",
+            "columns": [
+                {
+                    "name": "CountryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CountryName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "CountryCode",
+                    "type": "VARCHAR(3)"
+                },
+                {
+                    "name": "Population",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CountryID"
+                ],
+                "foreign_keys": []
+            }
+        },
+        "Cities_Correct": {
+            "table_name": "Cities_Correct",
+            "columns": [
+                {
+                    "name": "CityID",
+                    "type": "INT"
+                },
+                {
+                    "name": "CityName",
+                    "type": "VARCHAR(50)"
+                },
+                {
+                    "name": "CountryID",
+                    "type": "INT"
+                },
+                {
+                    "name": "Population",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "CityID"
+                ],
+                "foreign_keys": [
+                    {
+                        "column": "CountryID",
+                        "references": {
+                            "table": "Countries",
+                            "column": "CountryID"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

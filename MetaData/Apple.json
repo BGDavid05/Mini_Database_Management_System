@@ -1,0 +1,23 @@
+{
+    "tables": {
+        "type": {
+            "table_name": "type",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "INT"
+                },
+                {
+                    "name": "age",
+                    "type": "INT"
+                }
+            ],
+            "constraints": {
+                "primary_key": [
+                    "id"
+                ],
+                "foreign_keys": []
+            }
+        }
+    }
+}
